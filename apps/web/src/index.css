@@ -1,0 +1,1169 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* ---------------------------------------------------------------------------
+ * Design tokens
+ *
+ * The palette is deliberately near-monochrome. Colour is a signal here, not
+ * decoration: a hue appears only for status, focus, and destructive actions.
+ * Primary buttons invert the neutral scale (near-black on light, near-white on
+ * dark) rather than using a brand colour, which keeps the interface calm when
+ * several are on screen at once.
+ *
+ * Every token is a CSS variable so the theme can switch at runtime. Tailwind's
+ * @theme block maps them to utilities (bg-canvas, text-secondary, …).
+ * ------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces, from furthest back to closest to the user. */
+  --canvas: #fbfbfa;
+  --surface: #ffffff;
+  --surface-subtle: #f6f6f5;
+  --surface-hover: #f0f0ef;
+  --surface-active: #e9e9e7;
+  --overlay: #ffffff;
+
+  /* Hairlines. `border` is the default; `border-strong` is for emphasis. */
+  --border: #e4e4e1;
+  --border-strong: #d3d3cf;
+
+  /* Text, in descending prominence — high-contrast HD black scale. */
+  --text: #09090b;
+  --text-secondary: #1f1f23;
+  --text-muted: #3f3f46;
+  --text-inverted: #fbfbfa;
+
+  /* Form-control edges must reach 3:1 (WCAG 1.4.11); hairlines are decoration. */
+  --border-control: #8c8c86;
+
+  /* The brand accent, from the Z mark: primary actions, links, selection, focus. */
+  --accent: #1f5fd1;
+  --accent-hover: #1a52b8;
+  --accent-text: #ffffff;
+  --accent-subtle: #e9f0fc;
+
+  /* Primary action: the brand accent. `strong` is the old inverted-neutral
+     look, kept for the rare second-most-important action. */
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-text: var(--accent-text);
+  --strong: #1a1a19;
+  --strong-hover: #333331;
+  --strong-text: #fbfbfa;
+
+  /* Semantic. Muted on purpose — these sit next to text, not on billboards. */
+  --success: #0b7a36;
+  --success-subtle: #e8f5ec;
+  --warning: #94600a;
+  --star: #bf8700;
+  --warning-subtle: #fdf6e3;
+  --danger: #c2372c;
+  /* Passed runs in charts: a quiet neutral, apart from danger by lightness (checked for colour blindness). */
+  --chart-passed: #8a8a84;
+  --danger-subtle: #fdeceb;
+  --info: #2563a8;
+  --info-subtle: #e8f1fa;
+
+  --focus: var(--accent);
+  --shadow-overlay: 0 8px 24px -6px rgb(0 0 0 / 0.12), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --shadow-dialog: 0 24px 48px -12px rgb(0 0 0 / 0.25), 0 4px 12px -4px rgb(0 0 0 / 0.1);
+  --backdrop: rgb(15 15 14 / 0.4);
+
+  /* The agent body's own ramp: the mark's blue-to-cyan, pulled down until it
+     holds its own against text on this ground. The rest of the palette is
+     deliberately muted; this is the one place the brand shows, and only while
+     the agent is actually working. */
+  --agent-1: #1b3fa8;
+  --agent-2: #1b6fb0;
+  --agent-3: #1f9aa8;
+
+  /* Code: keys carry the structure, values stay close to text. Muted, like
+     the rest, and each checked against the surface for contrast. */
+  --syntax-key: #1f5b99;
+  --syntax-string: #2f6b3a;
+  --syntax-number: #9a4d0b;
+  --syntax-keyword: #7a3e9d;
+  --syntax-comment: #8a8a83;
+  --syntax-meta: #a1460f;
+  --editor-selection: #d7e4f4;
+  --editor-match: #f3e2a9;
+}
+
+/* Explicit dark selection wins in both directions, so the toggle always works. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #0e0e0e;
+  --surface: #161616;
+  --surface-subtle: #1b1b1b;
+  --surface-hover: #222222;
+  --surface-active: #2a2a2a;
+  --overlay: #1b1b1b;
+
+  --border: #262626;
+  --border-strong: #363636;
+
+  --text: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-inverted: #0e0e0e;
+
+  --border-control: #6b6b67;
+
+  --accent: #4b8bff;
+  --accent-hover: #6a9fff;
+  --accent-text: #0a1a33;
+  --accent-subtle: #13254a;
+
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-text: var(--accent-text);
+  --strong: #ededec;
+  --strong-hover: #ffffff;
+  --strong-text: #0e0e0e;
+
+  --success: #3fb950;
+  --success-subtle: #10281a;
+  --warning: #d29922;
+  --star: #e3b341;
+  --warning-subtle: #2a2011;
+  --danger: #f0625a;
+  --chart-passed: #5c5c58;
+  --danger-subtle: #2d1615;
+  --info: #58a6ff;
+  --info-subtle: #11203a;
+
+  --focus: var(--accent);
+  --shadow-overlay: 0 8px 24px -6px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --shadow-dialog: 0 24px 48px -12px rgb(0 0 0 / 0.6), 0 4px 12px -4px rgb(0 0 0 / 0.4);
+  --backdrop: rgb(0 0 0 / 0.6);
+
+  --agent-1: #4b7bff;
+  --agent-2: #45a8f0;
+  --agent-3: #3fdcd8;
+
+  --syntax-key: #79b8ff;
+  --syntax-string: #a5d6a7;
+  --syntax-number: #f0a868;
+  --syntax-keyword: #d2a8ff;
+  --syntax-comment: #7a7a77;
+  --syntax-meta: #ffab70;
+  --editor-selection: #1f3a5f;
+  --editor-match: #4a3d12;
+}
+
+/* No explicit choice: follow the operating system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --canvas: #0e0e0e;
+    --surface: #161616;
+    --surface-subtle: #1b1b1b;
+    --surface-hover: #222222;
+    --surface-active: #2a2a2a;
+    --overlay: #1b1b1b;
+
+    --border: #262626;
+    --border-strong: #363636;
+
+    --text: #ffffff;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+    --text-inverted: #0e0e0e;
+
+    --border-control: #6b6b67;
+
+    --accent: #4b8bff;
+    --accent-hover: #6a9fff;
+    --accent-text: #0a1a33;
+    --accent-subtle: #13254a;
+
+    --primary: var(--accent);
+    --primary-hover: var(--accent-hover);
+    --primary-text: var(--accent-text);
+    --strong: #ededec;
+    --strong-hover: #ffffff;
+    --strong-text: #0e0e0e;
+
+    --success: #3fb950;
+    --success-subtle: #10281a;
+    --warning: #d29922;
+    --star: #e3b341;
+    --warning-subtle: #2a2011;
+    --danger: #f0625a;
+    --chart-passed: #5c5c58;
+    --danger-subtle: #2d1615;
+    --info: #58a6ff;
+    --info-subtle: #11203a;
+
+    --focus: var(--accent);
+    --shadow-overlay: 0 8px 24px -6px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+    --shadow-dialog: 0 24px 48px -12px rgb(0 0 0 / 0.6), 0 4px 12px -4px rgb(0 0 0 / 0.4);
+    --backdrop: rgb(0 0 0 / 0.6);
+
+    --agent-1: #4b7bff;
+    --agent-2: #45a8f0;
+    --agent-3: #3fdcd8;
+
+    --syntax-key: #79b8ff;
+    --syntax-string: #a5d6a7;
+    --syntax-number: #f0a868;
+    --syntax-keyword: #d2a8ff;
+    --syntax-comment: #7a7a77;
+    --syntax-meta: #ffab70;
+    --editor-selection: #1f3a5f;
+    --editor-match: #4a3d12;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-overlay: var(--overlay);
+
+  --color-border-default: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-text);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-strong: var(--strong);
+  --color-strong-hover: var(--strong-hover);
+  --color-strong-fg: var(--strong-text);
+
+  --color-fg: var(--text);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-inverted: var(--text-inverted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-text);
+
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-star: var(--star);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-focus: var(--focus);
+
+  /* The type scale. 13px is the dense size (tables, controls, navigation);
+   * 14px is for reading. Nothing smaller than 11px, which is for overline
+   * labels and metadata only. */
+  --text-2xs: 0.6875rem; /* 11px — overline labels, metadata */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem; /* 12px — captions, help text, timestamps */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem; /* 13px — dense body, controls */
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem; /* 14px — reading text */
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem; /* 16px — section, card and dialog titles */
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem; /* 20px — page titles */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem; /* 28px — sign-in and Home greeting only */
+  --text-2xl--line-height: 2.25rem;
+
+  /* Three radii: 4 (badges, chips), 6 (controls, menus), 8 (cards, dialogs). */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+
+  /* Self-hosted, so the product looks the same on every OS and works on a
+     server with no internet access. */
+  --font-sans:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+    "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-dialog: var(--shadow-dialog);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 450;
+  line-height: 1.25rem;
+  font-feature-settings: "cv11", "ss01";
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings carry the density: tight tracking, crisp HD weight. */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.018em;
+  color: var(--text);
+}
+
+/* Crisp vector precision for all logos, icons, and rendered graphics. */
+svg {
+  shape-rendering: geometricPrecision;
+}
+
+/* Numbers that line up in columns. */
+.tabular-nums,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One focus treatment everywhere, and only for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* A surface that fills its pane to the window edge cannot show a ring drawn
+   outside itself — the viewport clips it and it reads as a box cut in half.
+   Draw it inside instead. This lives here rather than as a utility class
+   because the rule above is unlayered, and unlayered CSS beats every Tailwind
+   utility no matter how specific the utility is. */
+[data-inset-focus]:focus-visible {
+  outline-offset: -2px;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--focus) 25%, transparent);
+}
+
+/*
+ * The brand mark ships in two variants. The navy end of the gradient falls to
+ * roughly 1.1:1 against the dark surfaces, which is invisible, so dark themes
+ * get a reversed variant with the shadows lifted. Swapped here rather than in
+ * JavaScript so it is correct on the first paint.
+ */
+.brand-mark--dark {
+  display: none;
+}
+:root[data-theme="dark"] .brand-mark--light {
+  display: none;
+}
+:root[data-theme="dark"] .brand-mark--dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark--light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .brand-mark--dark {
+    display: block;
+  }
+}
+
+/* Scrollbars sized to a dense interface rather than the OS default. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+/* TopologyDiagram: a slow dash-flow on a lit connector, so a traced path
+   reads as moving data. Off entirely under reduced-motion. */
+.td-flow {
+  stroke-dasharray: 4 6;
+  animation: td-dash 900ms linear infinite;
+}
+@keyframes td-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .td-flow {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+/* AgentBody: the mark's own three strokes, re-posed into what the agent is
+   doing. `d` interpolates because every pose is three points, so a change of
+   activity is a movement rather than a swap. */
+.agent-body__seg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    d 420ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke 600ms ease,
+    stroke-width 400ms ease;
+  stroke: var(--body-stroke, var(--color-fg-secondary));
+  stroke-width: calc(7px - var(--body-strain, 0) * 1.6px);
+}
+
+/* The ramp, and the one place strain touches hue — mixed into the stops so a
+   struggling body is never confused with a busy one, and so there is still
+   only one gradient rather than a second, redder body fading in over the
+   first. */
+.agent-body__stop {
+  stop-color: color-mix(
+    in oklab,
+    var(--agent-stop) calc((1 - var(--body-strain, 0)) * 100%),
+    var(--color-danger)
+  );
+  transition: stop-color 600ms ease;
+}
+.agent-body__stop--1 {
+  --agent-stop: var(--agent-1);
+}
+.agent-body__stop--2 {
+  --agent-stop: var(--agent-2);
+}
+.agent-body__stop--3 {
+  --agent-stop: var(--agent-3);
+}
+
+/* Breath. Something alive is never perfectly still, and this is the difference
+   between "waiting" and "hung". */
+.agent-body {
+  overflow: visible;
+  animation: body-breathe calc(4200ms * var(--body-speed, 1)) ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+.agent-body[data-posture="idle"] {
+  animation-duration: 6000ms;
+}
+@keyframes body-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+/* Per-pose motion. Each is the characteristic movement of that activity, and
+   each runs on the shared clock so tempo speeds all of them together. */
+.body-scan {
+  animation: body-scan calc(1500ms * var(--body-speed, 1)) ease-in-out infinite;
+}
+@keyframes body-scan {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0.4;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(30px);
+    opacity: 0.3;
+  }
+}
+
+.body-write {
+  animation: body-write calc(1400ms * var(--body-speed, 1)) steps(1, end) infinite;
+}
+@keyframes body-write {
+  0% {
+    transform: translate(-10px, -12px);
+  }
+  25% {
+    transform: translate(12px, -12px);
+  }
+  50% {
+    transform: translate(-10px, 2px);
+  }
+  75% {
+    transform: translate(12px, 2px);
+  }
+  100% {
+    transform: translate(-10px, 16px);
+  }
+}
+
+.agent-body:has(.body-scan) .agent-body__seg:not(.body-scan),
+.agent-body:has(.body-write) .agent-body__seg:not(.body-write) {
+  opacity: 0.7;
+}
+
+/* Running: the three spokes turn as one, so the rotation belongs to the whole
+   figure and replaces the breath rather than fighting it. */
+.agent-body[data-posture="running"] {
+  animation: body-turn calc(2200ms * var(--body-speed, 1)) linear infinite;
+}
+@keyframes body-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.body-sweep {
+  animation: body-sweep calc(2000ms * var(--body-speed, 1)) ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes body-sweep {
+  0%,
+  100% {
+    transform: translateX(-6px) rotate(-6deg);
+  }
+  50% {
+    transform: translateX(10px) rotate(6deg);
+  }
+}
+
+.body-horizon {
+  animation: body-horizon calc(2600ms * var(--body-speed, 1)) linear infinite;
+}
+@keyframes body-horizon {
+  0% {
+    transform: translateX(-16px);
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(16px);
+    opacity: 0.45;
+  }
+}
+
+/* The ribbon's tail lifts and settles, as if the page were just turned to. */
+.body-leaf-l,
+.body-leaf-r {
+  transform-origin: 50% 20%;
+  animation: body-leaf calc(3200ms * var(--body-speed, 1)) ease-in-out infinite;
+}
+.body-leaf-r {
+  animation-name: body-leaf-r;
+}
+@keyframes body-leaf {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-2.5deg);
+  }
+}
+@keyframes body-leaf-r {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.body-handoff {
+  animation: body-handoff calc(2400ms * var(--body-speed, 1)) ease-in-out infinite;
+}
+@keyframes body-handoff {
+  0% {
+    transform: translateX(-14px);
+    opacity: 0.35;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(8px);
+    opacity: 0.55;
+  }
+}
+
+.body-drift-a,
+.body-drift-b,
+.body-drift-c {
+  animation: body-drift calc(5200ms * var(--body-speed, 1)) ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+.body-drift-b {
+  animation-delay: -1700ms;
+}
+.body-drift-c {
+  animation-delay: -3400ms;
+}
+@keyframes body-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(2px, -3px) rotate(-3deg);
+    opacity: 1;
+  }
+}
+
+/* Motion is how this speaks, so reduced-motion keeps the posture and drops the
+   movement rather than removing the body. The pose alone still says what the
+   agent is doing. */
+@media (prefers-reduced-motion: reduce) {
+  /* Matched on the attribute rather than with `!important`, so this outranks
+     the per-posture rules above on specificity alone. */
+  .agent-body[data-posture],
+  .agent-body[data-posture] .agent-body__seg,
+  .agent-body[data-posture] [class*="body-"] {
+    animation: none;
+  }
+  .agent-body[data-posture] .agent-body__seg {
+    transition:
+      d 200ms linear,
+      stroke 200ms linear;
+  }
+}
+
+/* The presence bar. A live strip between the transcript and the composer: a
+   wash that fades out to the right so the mark sits in it rather than on a
+   panel, and a hairline along the top that travels on the agent's own clock —
+   the tempo is already in the body, and this repeats it where peripheral
+   vision can pick it up without the mark being in view at all. */
+.agent-presence {
+  position: relative;
+  border-top: 1px solid var(--color-border-default);
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--agent-1) 7%, transparent),
+    transparent 55%
+  );
+}
+
+.agent-presence::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--agent-1) 35%,
+    var(--agent-3) 50%,
+    var(--agent-1) 65%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: agent-presence-sheen calc(2600ms * var(--presence-speed, 1)) linear infinite;
+}
+
+@keyframes agent-presence-sheen {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -160% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-presence::after {
+    animation: none;
+    background: linear-gradient(90deg, transparent, var(--agent-2), transparent);
+  }
+}
+
+/* Overlay motion: short, ease-out on entry. Off under reduced motion. */
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes ui-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.98);
+  }
+}
+@keyframes ui-drawer-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root [class*="animate-[ui-"][class*="animate-[ui-"] {
+    animation: none;
+  }
+}
+
+/* "Skip to content" for keyboard users: hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  z-index: 80;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Native checkboxes and radios take the brand colour and a consistent size. */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+/* The palette's search field is the dialog's own focus; a ring inside it is noise. */
+[cmdk-input]:focus-visible {
+  outline: none;
+}
+
+/* The one-time thank-you card (GitHubStar.tsx): it rises in, and a few stars twinkle behind it. */
+.star-moment {
+  animation: star-moment-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.star-moment-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star-moment-twinkle {
+  position: absolute;
+  color: var(--star);
+  fill: var(--star);
+  opacity: 0;
+  animation: star-twinkle 3.2s ease-in-out infinite;
+}
+.star-moment-twinkle.s0 {
+  top: 10%;
+  right: 16%;
+  animation-delay: 0.1s;
+}
+.star-moment-twinkle.s1 {
+  top: 22%;
+  right: 7%;
+  animation-delay: 0.9s;
+}
+.star-moment-twinkle.s2 {
+  top: 8%;
+  right: 34%;
+  animation-delay: 1.6s;
+}
+.star-moment-twinkle.s3 {
+  top: 26%;
+  right: 26%;
+  animation-delay: 2.2s;
+}
+.star-moment-twinkle.s4 {
+  top: 16%;
+  right: 46%;
+  animation-delay: 0.5s;
+}
+.star-moment-twinkle.s5 {
+  top: 4%;
+  right: 56%;
+  animation-delay: 1.3s;
+}
+@keyframes star-moment-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1) rotate(20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-moment {
+    animation: none;
+  }
+  .star-moment-twinkle {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+/* Language flags and the turning globe (lib/flags.ts). */
+.flag {
+  border-radius: 2px;
+  outline: 1px solid rgb(0 0 0 / 0.14);
+  outline-offset: -1px;
+}
+.globe .m {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation: globe-turn 7s linear infinite;
+}
+.globe .m2 {
+  animation-delay: -2.333s;
+}
+.globe .m3 {
+  animation-delay: -4.667s;
+}
+@keyframes globe-turn {
+  0% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  50% {
+    transform: scaleX(-1);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe .m {
+    animation: none;
+  }
+  .globe .m1 {
+    transform: scaleX(0.5);
+  }
+  .globe .m2 {
+    transform: scaleX(0);
+  }
+  .globe .m3 {
+    display: none;
+  }
+}
+
+/* Japanese: Japanese letter shapes, not the Chinese ones the stack above would pick for kanji. */
+html:lang(ja) {
+  --font-sans:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP",
+    "Noto Sans CJK JP", "Source Han Sans JP", sans-serif;
+}
+
+/* Sidebar icons: each moves its own way when its link is hovered or its page opens. */
+.nav-icon {
+  transform-origin: center;
+}
+a:hover > .nav-icon,
+a[aria-current="page"] > .nav-icon {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+a:hover > .nav-icon[data-motion="turn"],
+a[aria-current="page"] > .nav-icon[data-motion="turn"] {
+  animation-name: nav-turn;
+}
+a:hover > .nav-icon[data-motion="launch"],
+a[aria-current="page"] > .nav-icon[data-motion="launch"] {
+  animation-name: nav-launch;
+}
+a:hover > .nav-icon[data-motion="spin"],
+a[aria-current="page"] > .nav-icon[data-motion="spin"] {
+  animation-name: nav-spin;
+  animation-timing-function: ease-in-out;
+  animation-duration: 700ms;
+}
+a:hover > .nav-icon[data-motion="hop"],
+a[aria-current="page"] > .nav-icon[data-motion="hop"] {
+  animation-name: nav-hop;
+}
+a:hover > .nav-icon[data-motion="pop"],
+a[aria-current="page"] > .nav-icon[data-motion="pop"] {
+  animation-name: nav-pop;
+}
+a:hover > .nav-icon[data-motion="wiggle"],
+a[aria-current="page"] > .nav-icon[data-motion="wiggle"] {
+  animation-name: nav-wiggle;
+}
+a:hover > .nav-icon[data-motion="tilt"],
+a[aria-current="page"] > .nav-icon[data-motion="tilt"] {
+  animation-name: nav-tilt;
+}
+a:hover > .nav-icon[data-motion="slide"],
+a[aria-current="page"] > .nav-icon[data-motion="slide"] {
+  animation-name: nav-slide;
+}
+a:hover > .nav-icon[data-motion="pulse"],
+a[aria-current="page"] > .nav-icon[data-motion="pulse"] {
+  animation-name: nav-pulse;
+}
+a:hover > .nav-icon[data-motion="twinkle"],
+a[aria-current="page"] > .nav-icon[data-motion="twinkle"] {
+  animation-name: nav-twinkle;
+}
+a:hover > .nav-icon[data-motion="back"] {
+  animation-name: nav-back;
+}
+@keyframes nav-turn {
+  0% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-80deg);
+  }
+  70% {
+    transform: rotate(-70deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes nav-launch {
+  0% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(3px, -3px);
+  }
+  60% {
+    transform: translate(3px, -3px) scale(0.92);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes nav-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+@keyframes nav-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-3px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+@keyframes nav-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+}
+@keyframes nav-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes nav-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-14deg) translateY(-1px);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes nav-slide {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+}
+@keyframes nav-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.12);
+    opacity: 0.8;
+  }
+}
+@keyframes nav-twinkle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(20deg) scale(1.2);
+  }
+}
+@keyframes nav-back {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-icon {
+    animation: none !important;
+  }
+}
+
+/* Ops at work: "Thinking…" shimmers, three dots breathe, the avatar glows. */
+.ops-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-fg-muted) 0%,
+    var(--color-fg) 45%,
+    var(--color-fg-muted) 90%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ops-shimmer 2.2s linear infinite;
+}
+@keyframes ops-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.ops-thinking-dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.ops-thinking-dots > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  animation: ops-dot 1.2s ease-in-out infinite;
+}
+.ops-thinking-dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.ops-thinking-dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes ops-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.ops-avatar-busy {
+  animation: ops-glow 1.8s ease-in-out infinite;
+}
+@keyframes ops-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ops-shimmer,
+  .ops-thinking-dots > span,
+  .ops-avatar-busy {
+    animation: none;
+  }
+  .ops-shimmer {
+    color: var(--color-fg-secondary);
+    background: none;
+  }
+}
+
+/* Thinking: the brain glows softly. */
+.ops-brain {
+  color: var(--color-primary);
+  animation: ops-brain 1.6s ease-in-out infinite;
+}
+@keyframes ops-brain {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ops-brain {
+    animation: none;
+  }
+}

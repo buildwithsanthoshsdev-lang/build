@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+venv/
+
+# Build output
+dist/
+build/
+.next/
+*.tsbuildinfo
+*.zip
+
+# Environment
+.env
+.env.local
+.env.*.local
+# A hand-made backup of .env holds the same live keys it does. `.env` alone
+# does not match these, so one `git add -A` would have committed them.
+.env.bak*
+.env.backup*
+
+# Runtime data
+workspace/
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Python bytecode cache — the senior-software-engineering skill's own
+# scripts/project-audit is Python; nothing else in this repo runs it,
+# so there was no existing rule for its cache directory.
+__pycache__/
+*.pyc
+
+# Private working notes — not part of the open-source project
+docs/co-founders/
+docs/maintainance/
+docs/token-usage/
+multi-agents/
+
+# Eval harness output
+apps/agent/evals/results/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Playwright's own throwaway server
+.playwright/
+.codex
+
+# Python project toolchains and generated runtime state
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.runtime-data/
