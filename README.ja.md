@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/brand/zelyq-banner.png" alt="Zelyq: build, automate and ship software with AI" width="100%" />
+<img src="assets/brand/w-banner.jpg" alt="W: build, automate and ship software with AI" width="100%" />
 
 [English](./README.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Português](./README.pt-BR.md) · [简体中文](./README.zh-CN.md) · [हिन्दी](./README.hi.md) · [Italiano](./README.it.md) · **日本語**
 
