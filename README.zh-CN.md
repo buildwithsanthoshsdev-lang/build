@@ -26,7 +26,7 @@
 
 ## 目录
 
-- [为什么选择 Zelyq](#为什么选择-zelyq)
+- [为什么选择 Build](#为什么选择-zelyq)
 - [平台](#平台)：[应用](#应用)、[Studio](#studio)、[代理](#代理)、[Vault](#vault)、
   [流水线](#流水线)、[部署](#部署)、[Ops](#ops)
 - [团队、套餐与语言](#团队套餐与语言)
@@ -37,19 +37,19 @@
 
 ---
 
-## 为什么选择 Zelyq
+## 为什么选择 Build
 
 交付软件通常需要好几个产品：一个 AI 应用生成器、一个密钥管理器、一个 CI 服务、一个部署工具，
-再加上一个值班的人。这意味着好几个登录、好几张账单，以及好几个可能泄露密钥的地方。Zelyq
+再加上一个值班的人。这意味着好几个登录、好几张账单，以及好几个可能泄露密钥的地方。Build
 把整条路径放进一个平台，并按照工作的实际流程来组织：
 
 | | 模块 | 作用 |
 | --- | --- | --- |
 | **构建** | **[应用](#应用)** | 描述一个应用。代理会规划它，在属于你的真实文件中构建它，并在宣布完成前检查它 |
 | | **[Studio](#studio)** | 生成图片和视频，可用于你的应用，也可单独使用 |
-| | **[代理](#代理)** | 让 Claude Code、Cursor、VS Code、Gemini CLI 或任何 MCP 客户端使用自己的模型在 Zelyq 中工作 |
+| | **[代理](#代理)** | 让 Claude Code、Cursor、VS Code、Gemini CLI 或任何 MCP 客户端使用自己的模型在 Build 中工作 |
 | **保护** | **[Vault](#vault)** | 每项凭据只存一次，加密、带版本并留有审计记录，供应用、流水线和你自己的服务器使用 |
-| **交付** | **[流水线](#流水线)** | 每次都以相同方式测试和构建，可在 Zelyq 服务器上，也可在你自己的 Linux、macOS 和 Windows 机器上 |
+| **交付** | **[流水线](#流水线)** | 每次都以相同方式测试和构建，可在 Build 服务器上，也可在你自己的 Linux、macOS 和 Windows 机器上 |
 | | **[部署](#部署)** | 按环境把应用部署到你的机器上，支持审批、冻结和自动回滚 |
 | | **[Ops](#ops)** | 一位可以对话的 AI DevOps 工程师：它会制定计划、等你批准、证明每一次更改，并持续监控正在运行的一切 |
 
@@ -93,7 +93,7 @@ Studio 使用你自己的提供商密钥，费用记在你自己的账户上。�
 ### 代理
 
 带上你已经在用的 AI 工具。**代理**让 Claude Code、Cursor、VS Code、Gemini CLI、ChatGPT 或任何
-MCP 客户端用它自己的模型和订阅在 Zelyq 中工作。Zelyq 只开放你选择的应用、流水线和环境。
+MCP 客户端用它自己的模型和订阅在 Build 中工作。Build 只开放你选择的应用、流水线和环境。
 
 - **逐项设置权限**：关闭、允许或需要审批，涵盖读写代码、运行命令、推送、流水线、部署、Studio 等。
 - **重要的事由人来批准。** 推送、流水线运行和部署变更都是在收件箱中等待处理的请求。
@@ -124,7 +124,7 @@ MCP 客户端用它自己的模型和订阅在 Zelyq 中工作。Zelyq 只开放
 
 ```yaml
 name: Shop
-runs-on: local                      # the Zelyq server, or one of your machines
+runs-on: local                      # the Build server, or one of your machines
 source: { app: Shop }
 stages:
   - name: Test
@@ -139,7 +139,7 @@ stages:
       - deploy: { to: production, port: 3000 }
 ```
 
-- **在你选择的地方运行。** 在 Zelyq 服务器上的一次性容器中，或在你自己的 **Linux、macOS 和
+- **在你选择的地方运行。** 在 Build 服务器上的一次性容器中，或在你自己的 **Linux、macOS 和
   Windows** 机器上。一台机器只需一条安装命令即可加入，并通过 HTTPS 主动连接 Zelyq，无需开放任何
   端口。也支持通过 SSH 连接的机器。
 - **快速而灵活。** 同时运行的阶段、每个阶段使用不同的机器、矩阵构建，以及在流水线之间共享的模板。
@@ -157,7 +157,7 @@ stages:
 
 - **环境**，例如 `staging` 和 `production`，各自在你的一台机器上，各自拥有自己的变量。staging
   用测试密钥，production 用正式密钥，都来自 Vault。
-- **从流水线部署**，让应用在上线前先经过测试。Zelyq 在你的机器上构建镜像，使用应用的
+- **从流水线部署**，让应用在上线前先经过测试。Build 在你的机器上构建镜像，使用应用的
   `Dockerfile`，或由它为 Node、Python、Go 和静态网站编写一个。无需镜像仓库。
 - **自动回滚。** 如果新版本没有通过健康检查，上一个版本会自动恢复。
 - **使用你自己的域名和 HTTPS**，版本切换期间不停机。
@@ -174,7 +174,7 @@ stages:
 
 - **先查看，再给出计划。** Ops 可以自由查看，但每一项更改都是一份等待你批准的精确步骤清单。
   不可撤销的步骤会单独确认。
-- **证明每一次更改。** Zelyq 会亲自检查结果。只有检查通过，一个步骤才算完成。
+- **证明每一次更改。** Build 会亲自检查结果。只有检查通过，一个步骤才算完成。
 - **从不停止监控。** 网站和应用每分钟检查一次，机器每五分钟一次，证书和域名每天一次，全程不使用
   模型。告警会通过邮件、Telegram、Slack 或 Discord 发给你。
 - **只接触你分配的内容。** 管理员逐一为它分配环境、机器、流水线和代码，并为每一项设定信任级别。
@@ -214,7 +214,7 @@ stages:
 ```bash
 # Requires Node >= 20.12 and pnpm >= 9
 git clone https://github.com/CrowPus/Zelyq.git
-cd Zelyq
+cd Build
 cp .env.example .env    # your configuration: check it before the first start (below)
 pnpm install
 pnpm dev                # web :5173 · server :8787 · agent :8788
@@ -230,17 +230,17 @@ pnpm dev                # web :5173 · server :8787 · agent :8788
 | --- | --- | --- |
 | `ZELYQ_WEB_HOST` | `0.0.0.0` | 否则界面只在本机响应 |
 | `ZELYQ_PREVIEW_HOST` | `203.0.113.10` | 否则应用预览会拒绝你的浏览器 |
-| `ZELYQ_CORS_ORIGIN` | `http://203.0.113.10:5173` | 你打开 Zelyq 时使用的地址 |
+| `ZELYQ_CORS_ORIGIN` | `http://203.0.113.10:5173` | 你打开 Build 时使用的地址 |
 | `ZELYQ_PUBLIC_URL` | `http://203.0.113.10:5173` | 用于 webhook 和登录链接 |
 | `ZELYQ_ALLOW_REGISTRATION` | 你的账户创建后设为 `false` | 否则任何找到该地址的人都能注册 |
 
 在防火墙中开放 5173 端口和预览端口（`ZELYQ_PREVIEW_PORT_MIN`–`MAX`，默认 4300–4399）。如果机器可以
-从互联网访问，请把 Zelyq 放在 HTTPS 之后：参见[自托管](./docs/self-hosting.md)。其他所有设置都在
+从互联网访问，请把 Build 放在 HTTPS 之后：参见[自托管](./docs/self-hosting.md)。其他所有设置都在
 `.env.example` 和[配置](./docs/configuration.md)中有说明。
 
 **使用 Docker：** `docker compose -f docker/docker-compose.yml up`。参见[自托管](./docs/self-hosting.md)。
 
-**下一步：** [教程](./docs/tutorial.md)会一步步带一个应用从 Zelyq 走到生产环境：Vault、一条流水线、
+**下一步：** [教程](./docs/tutorial.md)会一步步带一个应用从 Build 走到生产环境：Vault、一条流水线、
 你自己的机器、一次带回滚的部署，以及 GitHub 推送和拉取请求。
 
 ### 更新
@@ -249,8 +249,8 @@ pnpm dev                # web :5173 · server :8787 · agent :8788
 在 `.env` 中。Git 会忽略这三者，服务器启动时会自行应用数据库变更。
 
 ```bash
-cd ~/Zelyq                                    # wherever you cloned it
-# 1. Stop Zelyq (Ctrl+C if it runs as `pnpm dev`)
+cd ~/Build                                    # wherever you cloned it
+# 1. Stop Build (Ctrl+C if it runs as `pnpm dev`)
 
 # 2. Back up first
 cp -a data ~/zelyq-data-backup-$(date +%F)
@@ -262,10 +262,10 @@ git pull
 pnpm install
 pnpm build
 
-# 4. Start Zelyq again the same way as before
+# 4. Start Build again the same way as before
 ```
 
-请用克隆 Zelyq 的那个用户运行这些命令。如果 Git 因 `detected dubious ownership` 停止，请用
+请用克隆 Build 的那个用户运行这些命令。如果 Git 因 `detected dubious ownership` 停止，请用
 `su - <用户>` 切换到该用户，而不要添加 `safe.directory` 例外。
 
 使用 Docker 时：先 `git pull`，再 `docker compose -f docker/docker-compose.yml up -d --build`。你的
@@ -329,7 +329,7 @@ pnpm build
 | [`apps/web`](./apps/web) | 界面：聊天、编辑器和预览、Studio、Vault、流水线、部署、Ops |
 | [`apps/server`](./apps/server) | 团队、应用、Vault、流水线引擎、部署和 Ops；唯一与数据库通信的进程 |
 | [`apps/agent`](./apps/agent) | 模型循环。它从不直接操作文件：每个工具都经过 `RuntimeDriver` |
-| [`apps/runner`](./apps/runner) | 安装在你机器上的 runner；它连接到 Zelyq 并执行流水线和部署 |
+| [`apps/runner`](./apps/runner) | 安装在你机器上的 runner；它连接到 Build 并执行流水线和部署 |
 | [`apps/cli`](./apps/cli) | `zelyq` 命令行，例如 `zelyq vault run` |
 | [`apps/registry`](./apps/registry) | 已签名插件的仓库 |
 | [`@zelyq/core`](./packages/core) | 领域类型、流水线文件格式和通信协议 |
@@ -343,7 +343,7 @@ pnpm build
 
 ## 安全
 
-Zelyq 的设计便于审查：简单的存储、普通的文件、没有遥测，机密在静态时加密，绝不会出现在命令行或
+Build 的设计便于审查：简单的存储、普通的文件、没有遥测，机密在静态时加密，绝不会出现在命令行或
 日志中。部署前请了解以下限制：
 
 - **`local` 运行模式不是沙箱。** 代理的命令以服务器用户的身份运行。只适合一台机器上的一位可信
@@ -357,7 +357,7 @@ Zelyq 的设计便于审查：简单的存储、普通的文件、没有遥测�
 
 ## 项目状态
 
-Zelyq **处于早期，发展迅速**。应用、Studio、代理、Vault、流水线、部署和 Ops 都已端到端可用，并且
+Build **处于早期，发展迅速**。应用、Studio、代理、Vault、流水线、部署和 Ops 都已端到端可用，并且
 每天都在使用。`1.0` 之前可能会有不兼容的变更。参见[路线图](./docs/roadmap.md)。
 
 ## 参与贡献
@@ -368,17 +368,17 @@ Zelyq **处于早期，发展迅速**。应用、Studio、代理、Vault、流�
 
 ## 许可证
 
-Zelyq 以 [GNU AGPL-3.0](./LICENSE) **开源**：你可以运行、修改、自托管和 fork 它。如果你通过网络把
-*修改过的* Zelyq 作为服务提供给他人，AGPL 要求你向这些用户提供你的源代码。
+Build 以 [GNU AGPL-3.0](./LICENSE) **开源**：你可以运行、修改、自托管和 fork 它。如果你通过网络把
+*修改过的* Build 作为服务提供给他人，AGPL 要求你向这些用户提供你的源代码。
 
 对于闭源产品以及政策不允许使用 AGPL 软件的组织，我们提供**商业许可证**（同样的代码，但没有 AGPL
 的网络源代码要求）：**support@dee-empire.com**。标记为“Zelyq Enterprise”的功能（`ee/` 路径）是
-单独的订阅，适用 [Zelyq Enterprise License](./LICENSE_EE.md)。[LICENSING.md](./LICENSING.md) 用通俗的
+单独的订阅，适用 [Build Enterprise License](./LICENSE_EE.md)。[LICENSING.md](./LICENSING.md) 用通俗的
 语言做了说明。`v0.1.0` 及之前的版本仍可在 Apache-2.0 下使用。
 
 <div align="center">
 <br />
 
-© 2026 [Dee Empire](https://dee-empire.com) · “Zelyq”及 Zelyq 标志是 Dee Empire 的商标。
+© 2026 [Dee Empire](https://dee-empire.com) · “Zelyq”及 Build 标志是 Dee Empire 的商标。
 
 </div>

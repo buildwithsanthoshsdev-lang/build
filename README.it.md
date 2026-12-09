@@ -26,7 +26,7 @@ Testa e distribuisci sulle tue macchine, e lascia che un DevOps engineer IA si o
 
 ## Indice
 
-- [Perché Zelyq](#perché-zelyq)
+- [Perché Build](#perché-zelyq)
 - [La piattaforma](#la-piattaforma): [App](#app), [Studio](#studio), [Agenti](#agenti), [Vault](#vault),
   [Pipeline](#pipeline), [Deploy](#deploy), [Ops](#ops)
 - [Team, piani e lingue](#team-piani-e-lingue)
@@ -37,20 +37,20 @@ Testa e distribuisci sulle tue macchine, e lascia che un DevOps engineer IA si o
 
 ---
 
-## Perché Zelyq
+## Perché Build
 
 Rilasciare software richiede di solito diversi prodotti: un generatore di app con IA, un gestore di
 segreti, un servizio di CI, uno strumento di deploy e qualcuno di reperibilità. Significa più
-accessi, più fatture e più punti da cui una chiave può trapelare. Zelyq riunisce l’intero percorso
+accessi, più fatture e più punti da cui una chiave può trapelare. Build riunisce l’intero percorso
 in un’unica piattaforma, organizzata come si svolge il lavoro:
 
 | | Modulo | Cosa fa |
 | --- | --- | --- |
 | **Crea** | **[App](#app)** | Descrivi un’app. Un agente la pianifica, la costruisce in file reali che sono tuoi e la verifica prima di dichiararla finita |
 | | **[Studio](#studio)** | Genera immagini e video, per le tue app o da soli |
-| | **[Agenti](#agenti)** | Fai lavorare in Zelyq Claude Code, Cursor, VS Code, Gemini CLI o qualsiasi client MCP, con il suo modello |
+| | **[Agenti](#agenti)** | Fai lavorare in Build Claude Code, Cursor, VS Code, Gemini CLI o qualsiasi client MCP, con il suo modello |
 | **Proteggi** | **[Vault](#vault)** | Ogni credenziale salvata una volta, cifrata, versionata e tracciata, usata da app, pipeline e dai tuoi server |
-| **Rilascia** | **[Pipeline](#pipeline)** | Testa e costruisci sempre allo stesso modo, sul server Zelyq o sulle tue macchine Linux, macOS e Windows |
+| **Rilascia** | **[Pipeline](#pipeline)** | Testa e costruisci sempre allo stesso modo, sul server Build o sulle tue macchine Linux, macOS e Windows |
 | | **[Deploy](#deploy)** | Porta le app sulle tue macchine per ambiente, con approvazioni, blocco dei rilasci e ripristino automatico |
 | | **[Ops](#ops)** | Un DevOps engineer IA con cui parlare: pianifica, attende la tua approvazione, dimostra ogni modifica e sorveglia ciò che gira |
 
@@ -66,7 +66,7 @@ rispetta.
 Descrivi ciò che vuoi. L’agente legge, pianifica, scrive file, esegue comandi e avvia un’anteprima
 dal vivo. Vedi ogni chiamata agli strumenti e ogni file che tocca mentre lavora.
 
-- **Verificato, non solo generato.** Quando l’agente ha finito, Zelyq esegue il typecheck o la build
+- **Verificato, non solo generato.** Quando l’agente ha finito, Build esegue il typecheck o la build
   del progetto e controlla che l’anteprima non vada in crash. Un turno che ha rotto qualcosa torna
   all’agente per essere corretto, invece di essere dato per concluso.
 - **Chiaro su ciò che sa.** La *modalità Ingegnere* separa ciò che è stato verificato da ciò che è
@@ -102,8 +102,8 @@ clip si possono dividere in sequenze di immagini per pagine animate allo scorrim
 ### Agenti
 
 Porta lo strumento di IA che usi già. Un **agente** permette a Claude Code, Cursor, VS Code, Gemini
-CLI, ChatGPT o qualsiasi client MCP di lavorare in Zelyq con il proprio modello e il proprio
-abbonamento. Zelyq gli dà accesso solo alle app, alle pipeline e agli ambienti che scegli.
+CLI, ChatGPT o qualsiasi client MCP di lavorare in Build con il proprio modello e il proprio
+abbonamento. Build gli dà accesso solo alle app, alle pipeline e agli ambienti che scegli.
 
 - **Permessi impostati uno per uno**: Disattivato, Consentito o Richiede approvazione, per leggere e
   scrivere codice, eseguire comandi, fare push, pipeline, deploy, Studio e altro.
@@ -139,7 +139,7 @@ in ordine, i passaggi anche, e ogni passaggio è un comando o un blocco già pro
 
 ```yaml
 name: Shop
-runs-on: local                      # the Zelyq server, or one of your machines
+runs-on: local                      # the Build server, or one of your machines
 source: { app: Shop }
 stages:
   - name: Test
@@ -154,9 +154,9 @@ stages:
       - deploy: { to: production, port: 3000 }
 ```
 
-- **Gira dove scegli tu.** In un container usa e getta sul server Zelyq, o sulle tue macchine
+- **Gira dove scegli tu.** In un container usa e getta sul server Build, o sulle tue macchine
   **Linux, macOS e Windows**. Una macchina si aggiunge con un solo comando di installazione e si
-  collega a Zelyq in HTTPS, senza porte da aprire. Sono supportate anche macchine raggiunte via SSH.
+  collega a Build in HTTPS, senza porte da aprire. Sono supportate anche macchine raggiunte via SSH.
 - **Veloce e flessibile.** Fasi in parallelo, una macchina diversa per fase, build a matrice e
   modelli condivisi tra pipeline.
 - **Plugin.** Impacchetta un passaggio una volta, con input, segreti dal Vault e output, e usalo in
@@ -176,7 +176,7 @@ Vedi [Pipeline](./docs/pipelines.md).
 - **Ambienti** come `staging` e `production`, ciascuno su una delle tue macchine, ciascuno con le
   sue variabili. La chiave di test in staging e quella di produzione in production, entrambe dal
   Vault.
-- **Distribuisci da una pipeline**, così un’app viene testata prima del rilascio. Zelyq costruisce
+- **Distribuisci da una pipeline**, così un’app viene testata prima del rilascio. Build costruisce
   l’immagine sulla tua macchina, dal `Dockerfile` dell’app o da uno che scrive per Node, Python, Go e
   siti statici. Nessun registry necessario.
 - **Ripristino automatico.** Se la nuova versione non supera il controllo di salute, quella
@@ -198,7 +198,7 @@ rilasciare una nuova versione, configurare un dominio o spiegare perché qualcos
 - **Prima guarda e mostra un piano.** Ops osserva liberamente, ma ogni modifica è un elenco di
   passaggi precisi che attende la tua approvazione. Un passaggio irreversibile viene confermato a
   parte.
-- **Dimostra ogni modifica.** Zelyq verifica il risultato da sé. Un passaggio conta come fatto solo
+- **Dimostra ogni modifica.** Build verifica il risultato da sé. Un passaggio conta come fatto solo
   quando il suo controllo è superato.
 - **Non smette mai di sorvegliare.** Siti e app controllati ogni minuto, macchine ogni cinque
   minuti, certificati e domini ogni giorno, senza usare alcun modello. Gli avvisi ti raggiungono via
@@ -226,7 +226,7 @@ rilasciare una nuova versione, configurare un dominio o spiegare perché qualcos
   pipeline modificata, un deploy ripristinato.
 - **Piani e utilizzo.** Ogni team ha limiti per app, spazio, esecuzioni di pipeline, membri e
   anteprime, stabiliti dall’amministratore del server.
-- **Gestire Zelyq per altri.** La [modalità gestita](./docs/managed-mode.md) mette l’accesso dietro
+- **Gestire Build per altri.** La [modalità gestita](./docs/managed-mode.md) mette l’accesso dietro
   il tuo servizio di account, e l’[API di amministrazione](./docs/admin-api.md) permette ai tuoi
   sistemi di gestire persone, team, piani e stato di salute.
 - **Nove lingue.** L’interfaccia e la sua guida integrata sono in inglese, francese, tedesco,
@@ -247,7 +247,7 @@ gratuito e niente da installare.
 ```bash
 # Requires Node >= 20.12 and pnpm >= 9
 git clone https://github.com/CrowPus/Zelyq.git
-cd Zelyq
+cd Build
 cp .env.example .env    # your configuration: check it before the first start (below)
 pnpm install
 pnpm dev                # web :5173 · server :8787 · agent :8788
@@ -264,19 +264,19 @@ un’app e descrivi ciò che vuoi.
 | --- | --- | --- |
 | `ZELYQ_WEB_HOST` | `0.0.0.0` | Altrimenti l’interfaccia risponde solo sulla macchina stessa |
 | `ZELYQ_PREVIEW_HOST` | `203.0.113.10` | Altrimenti le anteprime delle app rifiutano il tuo browser |
-| `ZELYQ_CORS_ORIGIN` | `http://203.0.113.10:5173` | L’indirizzo da cui apri Zelyq |
+| `ZELYQ_CORS_ORIGIN` | `http://203.0.113.10:5173` | L’indirizzo da cui apri Build |
 | `ZELYQ_PUBLIC_URL` | `http://203.0.113.10:5173` | Usato nei link dei webhook e di accesso |
 | `ZELYQ_ALLOW_REGISTRATION` | `false`, una volta creato il tuo account | Altrimenti chiunque trovi l’indirizzo può registrarsi |
 
 Apri la porta 5173 e le porte delle anteprime (`ZELYQ_PREVIEW_PORT_MIN`–`MAX`, 4300–4399 per
-impostazione predefinita) nel firewall. Su una macchina raggiungibile da internet, metti Zelyq
+impostazione predefinita) nel firewall. Su una macchina raggiungibile da internet, metti Build
 dietro HTTPS: vedi [Self-hosting](./docs/self-hosting.md). Tutte le altre impostazioni sono spiegate
 in `.env.example` e in [Configurazione](./docs/configuration.md).
 
 **Con Docker:** `docker compose -f docker/docker-compose.yml up`. Vedi
 [Self-hosting](./docs/self-hosting.md).
 
-**Poi:** il [tutorial](./docs/tutorial.md) porta un’app da Zelyq alla produzione, passo dopo passo:
+**Poi:** il [tutorial](./docs/tutorial.md) porta un’app da Build alla produzione, passo dopo passo:
 Vault, una pipeline, la tua macchina, un deploy con ripristino, e push e pull request da GitHub.
 
 ### Aggiornamento
@@ -286,8 +286,8 @@ le tue app in `workspace/` e le tue impostazioni in `.env`. Git li ignora tutti 
 applica da sé le modifiche al database all’avvio.
 
 ```bash
-cd ~/Zelyq                                    # wherever you cloned it
-# 1. Stop Zelyq (Ctrl+C if it runs as `pnpm dev`)
+cd ~/Build                                    # wherever you cloned it
+# 1. Stop Build (Ctrl+C if it runs as `pnpm dev`)
 
 # 2. Back up first
 cp -a data ~/zelyq-data-backup-$(date +%F)
@@ -299,10 +299,10 @@ git pull
 pnpm install
 pnpm build
 
-# 4. Start Zelyq again the same way as before
+# 4. Start Build again the same way as before
 ```
 
-Esegui questi comandi con l’utente che ha clonato Zelyq. Se Git si ferma con
+Esegui questi comandi con l’utente che ha clonato Build. Se Git si ferma con
 `detected dubious ownership`, passa a quell’utente con `su - <utente>` invece di aggiungere
 un’eccezione `safe.directory`.
 
@@ -369,7 +369,7 @@ allo stesso modo locale, container e host remoto.
 | [`apps/web`](./apps/web) | L’interfaccia: chat, editor e anteprima, Studio, Vault, Pipeline, Deploy, Ops |
 | [`apps/server`](./apps/server) | Team, app, Vault, il motore delle pipeline, i deploy e Ops; l’unico processo che parla con il database |
 | [`apps/agent`](./apps/agent) | Il ciclo del modello. Non tocca mai i file da solo: ogni strumento passa dal `RuntimeDriver` |
-| [`apps/runner`](./apps/runner) | Il runner installato sulle tue macchine; si collega a Zelyq ed esegue pipeline e deploy |
+| [`apps/runner`](./apps/runner) | Il runner installato sulle tue macchine; si collega a Build ed esegue pipeline e deploy |
 | [`apps/cli`](./apps/cli) | La riga di comando `zelyq`, ad es. `zelyq vault run` |
 | [`apps/registry`](./apps/registry) | Il registro dei plugin firmati |
 | [`@zelyq/core`](./packages/core) | Tipi del dominio, formato dei file di pipeline e protocollo |
@@ -383,7 +383,7 @@ Tutti i dettagli: [Architettura](./docs/architecture.md).
 
 ## Sicurezza
 
-Zelyq è fatto per essere ispezionato: archiviazione semplice, file normali, nessuna telemetria, e
+Build è fatto per essere ispezionato: archiviazione semplice, file normali, nessuna telemetria, e
 segreti cifrati a riposo che non finiscono mai su una riga di comando o in un log. Conosci questi
 limiti prima di distribuire:
 
@@ -400,7 +400,7 @@ distribuire, e segnala le vulnerabilità in privato come descritto in [SECURITY.
 
 ## Stato
 
-Zelyq è **giovane e cresce in fretta**. App, Studio, Agenti, Vault, Pipeline, Deploy e Ops
+Build è **giovane e cresce in fretta**. App, Studio, Agenti, Vault, Pipeline, Deploy e Ops
 funzionano dall’inizio alla fine e vengono usati ogni giorno. Aspettati modifiche incompatibili prima
 della `1.0`. Vedi la [roadmap](./docs/roadmap.md).
 
@@ -413,20 +413,20 @@ pull request, esegui `pnpm lint`, `pnpm typecheck` e `pnpm test`. Chi partecipa 
 
 ## Licenza
 
-Zelyq è **open source** con licenza [GNU AGPL-3.0](./LICENSE): eseguilo, modificalo, ospitalo tu,
-fanne un fork. Se offri a terzi via rete uno Zelyq *modificato* come servizio, la AGPL ti obbliga a
+Build è **open source** con licenza [GNU AGPL-3.0](./LICENSE): eseguilo, modificalo, ospitalo tu,
+fanne un fork. Se offri a terzi via rete uno Build *modificato* come servizio, la AGPL ti obbliga a
 rendere loro disponibile il tuo codice sorgente.
 
 Una **licenza commerciale** (lo stesso codice senza l’obbligo AGPL di fornire il sorgente in rete) è
 disponibile per prodotti closed source e organizzazioni la cui politica esclude il software AGPL:
-**support@dee-empire.com**. Le funzionalità contrassegnate "Zelyq Enterprise" (percorsi `ee/`) sono
-un abbonamento separato con la [Zelyq Enterprise License](./LICENSE_EE.md).
+**support@dee-empire.com**. Le funzionalità contrassegnate "Build Enterprise" (percorsi `ee/`) sono
+un abbonamento separato con la [Build Enterprise License](./LICENSE_EE.md).
 [LICENSING.md](./LICENSING.md) lo spiega in parole semplici. Le versioni fino a `v0.1.0` inclusa
 restano disponibili con licenza Apache-2.0.
 
 <div align="center">
 <br />
 
-© 2026 [Dee Empire](https://dee-empire.com) · "Zelyq" e il logo Zelyq sono marchi di Dee Empire.
+© 2026 [Dee Empire](https://dee-empire.com) · "Build" e il logo Build sono marchi di Dee Empire.
 
 </div>
