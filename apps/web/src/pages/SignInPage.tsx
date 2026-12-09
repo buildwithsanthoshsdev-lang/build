@@ -178,7 +178,7 @@ export function SignInPage() {
       <AuthHeading
         title={
           firstRun
-            ? t("Set up {value}", { value: t("Build") })
+            ? t("Set up {value}", { value: "W" })
             : registering
               ? t("Create an account")
               : forgot

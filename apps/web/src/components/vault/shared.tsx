@@ -69,7 +69,7 @@ export function VersionHistory({
                 <span className="font-mono">v{version.version}</span>
                 <span className="text-fg-muted">
                   {" "}
-                  · {version.createdBy?.name ?? t("Build")} · {formatRelative(version.createdAt)}
+                  · {version.createdBy?.name ?? "W"} · {formatRelative(version.createdAt)}
                 </span>
               </span>
               {version.current ? (

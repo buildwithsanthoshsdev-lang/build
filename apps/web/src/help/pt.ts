@@ -113,7 +113,7 @@ As **Chaves de serviço** deixam um servidor fora do Build ler os segredos que e
 
 **Adicione alguém** por e-mail. Quem já tem conta entra na hora; qualquer outra pessoa recebe um convite que funciona por 7 dias, quando o e-mail está configurado neste servidor. **Aguardando entrar** lista os convites ainda não usados.
 
-**A tabela** pode ser ordenada, e dá para pesquisar nela quando a equipe tem mais de cinco pessoas. **Última atividade** mostra quando cada pessoa usou o Zelyq pela última vez. Administradores alteram um papel ali mesmo; o menu da linha remove alguém ou permite que você saia.
+**A tabela** pode ser ordenada, e dá para pesquisar nela quando a equipe tem mais de cinco pessoas. **Última atividade** mostra quando cada pessoa usou o W pela última vez. Administradores alteram um papel ali mesmo; o menu da linha remove alguém ou permite que você saia.
 
 **Quem alterou o quê** lista cada alteração na equipe: quem foi adicionado ou removido, qual papel mudou e quem mudou.`,
   },

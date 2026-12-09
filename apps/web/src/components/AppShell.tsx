@@ -158,7 +158,7 @@ export function AppShell({
   // biome-ignore lint/correctness/useExhaustiveDependencies: closes on navigation only.
   useEffect(() => setMobileNav(false), [pathname]);
 
-  // "Page · App · Team — Zelyq", so a person with many tabs can find this one.
+  // "Page · App · Team — W", so a person with many tabs can find this one.
   const title = [
     crumbs.length ? crumbs[crumbs.length - 1]!.label : null,
     app?.name,
@@ -167,7 +167,7 @@ export function AppShell({
     .filter((part, i, all) => part && all.indexOf(part) === i)
     .join(" · ");
   useEffect(() => {
-    document.title = title ? `${title} — Build` : t("Build");
+    document.title = title ? `${title} — W` : "W";
   }, [title]);
 
   return (
@@ -399,13 +399,11 @@ function SidebarContent({
       >
         <Link
           to={p.home || "/"}
-          aria-label={t("Build home")}
+          aria-label="W"
           className="flex items-center gap-2 rounded-md p-1 text-fg transition-colors hover:bg-surface-hover"
         >
           <Mark />
-          {open && (
-            <span className="text-[15px] font-semibold tracking-[-0.01em]">{t("Build")}</span>
-          )}
+          {open && <span className="text-[15px] font-semibold tracking-[-0.01em]">W</span>}
         </Link>
         {onClose ? (
           <button

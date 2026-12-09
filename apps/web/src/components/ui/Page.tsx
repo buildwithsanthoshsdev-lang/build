@@ -146,11 +146,11 @@ export function SaveBar({
   );
 }
 
-/** Sets the browser tab title: "Page · App · Team — Zelyq". */
+/** Sets the browser tab title: "Page · App · Team — W". */
 export function useDocumentTitle(...parts: Array<string | null | undefined | false>) {
   const title = parts.filter(Boolean).join(" · ");
   useEffect(() => {
-    document.title = title ? `${title} — Build` : t("Build");
+    document.title = title ? `${title} — W` : "W";
   }, [title]);
 }
 

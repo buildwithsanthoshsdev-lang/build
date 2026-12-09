@@ -113,7 +113,7 @@ Las **Claves de servicio** permiten que un servidor fuera de Build lea los secre
 
 **Añade a alguien** por correo. Quien ya tiene cuenta se une al momento; cualquier otra persona recibe una invitación válida durante 7 días, si el correo está configurado en este servidor. **Pendientes de unirse** lista las invitaciones aún sin usar.
 
-**La tabla** se puede ordenar, y se puede buscar en ella cuando el equipo tiene más de cinco personas. **Última actividad** muestra cuándo usó Zelyq cada persona por última vez. Los administradores cambian un rol ahí mismo; el menú de la fila quita a alguien o te permite salir.
+**La tabla** se puede ordenar, y se puede buscar en ella cuando el equipo tiene más de cinco personas. **Última actividad** muestra cuándo usó W cada persona por última vez. Los administradores cambian un rol ahí mismo; el menú de la fila quita a alguien o te permite salir.
 
 **Quién cambió qué** lista cada cambio en el equipo: a quién se añadió o quitó, qué rol cambió y quién lo hizo.`,
   },

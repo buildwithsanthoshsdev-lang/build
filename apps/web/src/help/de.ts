@@ -100,7 +100,7 @@ Eine Ausführung hält fest, wer oder was sie gestartet hat (eine Person, ein Ze
 - **Wert ändern** speichert eine neue Version; **Verlauf** listet alle Versionen und kann eine frühere wiederherstellen. Alles, was das Secret nutzt, erhält den neuen Wert.
 - **Geschützte** Secrets können nur Admins und Inhaber anzeigen, ändern oder verwenden. Nutzen Sie das für Live-Schlüssel.
 
-**Dienstschlüssel** erlauben einem Server außerhalb von Zelyq, die Secrets zu lesen, die er darf, und sonst nichts.`,
+**Dienstschlüssel** erlauben einem Server außerhalb von W, die Secrets zu lesen, die er darf, und sonst nichts.`,
   },
   members: {
     title: "Mitglieder und Rollen",
@@ -113,7 +113,7 @@ Eine Ausführung hält fest, wer oder was sie gestartet hat (eine Person, ein Ze
 
 **Fügen Sie jemanden** per E-Mail hinzu. Wer schon ein Konto hat, tritt sofort bei; alle anderen erhalten eine Einladung, die 7 Tage gilt, sofern auf diesem Server E-Mail eingerichtet ist. **Wartet auf Beitritt** listet noch nicht genutzte Einladungen.
 
-**Die Tabelle** lässt sich sortieren und, sobald das Team mehr als fünf Personen hat, durchsuchen. **Zuletzt aktiv** zeigt, wann jemand Zelyq zuletzt genutzt hat. Admins ändern eine Rolle direkt in der Zeile; über das Menü der Zeile entfernen Sie jemanden oder verlassen das Team.
+**Die Tabelle** lässt sich sortieren und, sobald das Team mehr als fünf Personen hat, durchsuchen. **Zuletzt aktiv** zeigt, wann jemand W zuletzt genutzt hat. Admins ändern eine Rolle direkt in der Zeile; über das Menü der Zeile entfernen Sie jemanden oder verlassen das Team.
 
 **Wer was geändert hat** listet jede Änderung im Team: wer hinzugefügt oder entfernt wurde, welche Rolle sich geändert hat und durch wen.`,
   },

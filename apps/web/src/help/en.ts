@@ -100,7 +100,7 @@ A run records who or what started it (a person, a schedule, a push) and how long
 - **Change value** saves a new version; **History** lists every version and can restore an earlier one. Everything using the secret gets the new value.
 - **Protected** secrets can be shown, changed or used only by admins and owners. Use it for live keys.
 
-**Service keys** let a server outside Zelyq read the secrets it is allowed to, and nothing else.`,
+**Service keys** let a server outside W read the secrets it is allowed to, and nothing else.`,
   },
   members: {
     title: "Members and roles",
@@ -113,7 +113,7 @@ A run records who or what started it (a person, a schedule, a push) and how long
 
 **Add someone** by email. A person who already has an account joins straight away; anyone else gets an invitation that works for 7 days, when email is set up on this server. **Waiting to join** lists invitations not yet used.
 
-**The table** can be sorted, and searched once the team has more than five people. **Last active** shows when each person last used Zelyq. Admins change a role in place; the row menu removes someone, or lets you leave.
+**The table** can be sorted, and searched once the team has more than five people. **Last active** shows when each person last used W. Admins change a role in place; the row menu removes someone, or lets you leave.
 
 **Who changed what** lists every change to the team: who was added or removed, which role changed and by whom.`,
   },

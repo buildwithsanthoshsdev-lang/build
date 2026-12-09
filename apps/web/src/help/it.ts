@@ -113,7 +113,7 @@ Le **Chiavi di servizio** permettono a un server esterno a Build di leggere i se
 
 **Aggiungi qualcuno** via email. Chi ha già un account entra subito; chiunque altro riceve un invito valido per 7 giorni, se su questo server è configurata l’email. **In attesa di unirsi** elenca gli inviti non ancora usati.
 
-**La tabella** si può ordinare, e cercare quando il team ha più di cinque persone. **Ultima attività** mostra quando ogni persona ha usato Zelyq l’ultima volta. Gli amministratori cambiano un ruolo sul posto; il menu della riga rimuove qualcuno, o ti permette di uscire.
+**La tabella** si può ordinare, e cercare quando il team ha più di cinque persone. **Ultima attività** mostra quando ogni persona ha usato W l’ultima volta. Gli amministratori cambiano un ruolo sul posto; il menu della riga rimuove qualcuno, o ti permette di uscire.
 
 **Chi ha cambiato cosa** elenca ogni modifica al team: chi è stato aggiunto o rimosso, quale ruolo è cambiato e da chi.`,
   },

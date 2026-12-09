@@ -12,7 +12,7 @@ import { t } from "../lib/i18n";
 export function ApiDocsPage() {
   const text = guide
     .replaceAll("https://zelyq.example", window.location.origin)
-    .replace(/\bZelyq\b/g, "Build");
+    .replace(/\bZelyq\b/g, "W");
   return (
     <AppShell
       crumbs={[{ label: t("Docs"), to: "/docs" }, { label: t("Public API") }]}
@@ -22,7 +22,7 @@ export function ApiDocsPage() {
         <article className="mx-auto max-w-3xl px-4 py-6 text-sm text-fg-secondary">
           <p className="mb-4 flex items-center gap-2 text-xs text-fg-muted">
             <BookOpen size={13} strokeWidth={1.75} />
-            {t("For developers: connect your own tool to Build.")}
+            For developers: connect your own tool to W.
           </p>
           <Markdown>{text}</Markdown>
         </article>

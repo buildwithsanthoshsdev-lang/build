@@ -113,7 +113,7 @@ Les **clés de service** permettent à un serveur hors de Build de lire les secr
 
 **Ajoutez quelqu’un** par e-mail. Une personne qui a déjà un compte rejoint l’équipe tout de suite ; les autres reçoivent une invitation valable 7 jours, si l’e-mail est configuré sur ce serveur. **En attente d’adhésion** liste les invitations pas encore utilisées.
 
-**Le tableau** se trie, et se recherche dès que l’équipe compte plus de cinq personnes. **Dernière activité** montre quand chacun a utilisé Zelyq pour la dernière fois. Les admins changent un rôle directement ; le menu de la ligne retire quelqu’un, ou vous permet de partir.
+**Le tableau** se trie, et se recherche dès que l’équipe compte plus de cinq personnes. **Dernière activité** montre quand chacun a utilisé W pour la dernière fois. Les admins changent un rôle directement ; le menu de la ligne retire quelqu’un, ou vous permet de partir.
 
 **Qui a modifié quoi** liste chaque changement dans l’équipe : qui a été ajouté ou retiré, quel rôle a changé et par qui.`,
   },
