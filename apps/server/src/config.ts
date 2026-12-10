@@ -253,13 +253,22 @@ export function loadServerConfig(): ServerConfig {
     redirectUri: process.env.ZELYQ_OIDC_REDIRECT_URI,
   };
 
+  const isProduction = process.env.NODE_ENV === "production";
+  const host = process.env.ZELYQ_SERVER_HOST ?? process.env.HOST ?? "0.0.0.0";
+  const port = process.env.PORT
+    ? intFromEnv("PORT", 8787)
+    : intFromEnv("ZELYQ_SERVER_PORT", 8787);
+  const agentHost = process.env.ZELYQ_AGENT_HOST ?? (isProduction ? "localhost" : "127.0.0.1");
+  const agentPort = intFromEnv("ZELYQ_AGENT_PORT", 8788);
+  const internalHost = isProduction ? "localhost" : "127.0.0.1";
+
   return {
     accounts: accountServiceFromEnv(process.env, oidc),
     events: eventsFromEnv(process.env),
-    host: process.env.ZELYQ_SERVER_HOST ?? "127.0.0.1",
-    port: intFromEnv("ZELYQ_SERVER_PORT", 8787),
+    host,
+    port,
     logLevel: process.env.LOG_LEVEL ?? "info",
-    isProduction: process.env.NODE_ENV === "production",
+    isProduction,
     shutdownDrainSeconds: Math.max(0, intFromEnv("ZELYQ_SHUTDOWN_DRAIN_SECONDS", 0)),
     trustProxy: trustProxyFromEnv(),
     corsOrigin: (process.env.ZELYQ_CORS_ORIGIN ?? "http://localhost:5173")
@@ -267,10 +276,12 @@ export function loadServerConfig(): ServerConfig {
       .map((origin) => origin.trim())
       .filter(Boolean),
     databaseUrl: process.env.DATABASE_URL ?? "file:./data/zelyq.db",
-    agentUrl: process.env.ZELYQ_AGENT_URL ?? "http://127.0.0.1:8788",
+    agentUrl: process.env.ZELYQ_AGENT_URL ?? `http://${agentHost}:${agentPort}`,
     serverInternalUrl:
       process.env.ZELYQ_SERVER_INTERNAL_URL ??
-      `http://127.0.0.1:${intFromEnv("ZELYQ_SERVER_PORT", 8787)}`,
+      (isProduction && process.env.ZELYQ_PUBLIC_URL
+        ? process.env.ZELYQ_PUBLIC_URL.replace(/\/$/, "")
+        : `http://${internalHost}:${port}`),
     // The agent owns provider defaults; the server only records what a session
     // was created with. An empty model means "let the agent decide".
     provider: (process.env.ZELYQ_PROVIDER ?? "anthropic") as ServerConfig["provider"],
