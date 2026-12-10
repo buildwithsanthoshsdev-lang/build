@@ -400,10 +400,9 @@ function SidebarContent({
         <Link
           to={p.home || "/"}
           aria-label="W"
-          className="flex items-center gap-2 rounded-md p-1 text-fg transition-colors hover:bg-surface-hover"
+          className="flex items-center rounded-md p-1 text-fg transition-colors hover:bg-surface-hover"
         >
           <Mark />
-          {open && <span className="text-[15px] font-semibold tracking-[-0.01em]">W</span>}
         </Link>
         {onClose ? (
           <button
